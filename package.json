@@ -1,0 +1,17 @@
+{
+  "name": "idea-capture",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @app/api\" \"npm run dev --workspace @app/web\"",
+    "dev:api": "npm run dev --workspace @app/api",
+    "dev:web": "npm run dev --workspace @app/web",
+    "build": "npm run build --workspace @app/api && npm run build --workspace @app/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
